@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebMCP Readiness Radar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <p class="kicker">Daily Surprise MVP · Trend: Agent-ready web (WebMCP)</p>
+      <h1>WebMCP Readiness Radar</h1>
+      <p class="sub">Quickly score how “agent-friendly” your site is and get an action plan.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Analyze a website</h2>
+        <form id="scan-form">
+          <label>
+            Website URL
+            <input id="url" type="url" placeholder="https://example.com" required />
+          </label>
+
+          <label>
+            Site type
+            <select id="siteType">
+              <option value="saas">SaaS</option>
+              <option value="ecommerce">E-commerce</option>
+              <option value="media">Media/Blog</option>
+              <option value="marketplace">Marketplace</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Current setup (quick self-report)</legend>
+            <label><input type="checkbox" id="hasApi" /> Public API docs</label>
+            <label><input type="checkbox" id="hasStructuredData" /> Structured data (schema.org)</label>
+            <label><input type="checkbox" id="hasAuth" /> OAuth / token auth</label>
+            <label><input type="checkbox" id="hasRateLimits" /> Rate limiting + usage tiers</label>
+          </fieldset>
+
+          <button type="submit">Run readiness scan</button>
+        </form>
+      </section>
+
+      <section class="card hidden" id="resultCard">
+        <div class="result-header">
+          <h2>Readiness report</h2>
+          <span id="badge" class="badge">—</span>
+        </div>
+
+        <div class="score-wrap">
+          <div class="score-ring">
+            <span id="score">0</span>
+          </div>
+          <div>
+            <p id="summary">Fill in the form to see your report.</p>
+            <p class="muted">Mocked scoring model (MVP) inspired by 2026 agentic web trends.</p>
+          </div>
+        </div>
+
+        <div id="pillars"></div>
+
+        <h3>Suggested next actions</h3>
+        <ol id="actions"></ol>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
